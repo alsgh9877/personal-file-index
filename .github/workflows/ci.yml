@@ -11,7 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Windows 전용 도구(Everything·정션·Windows 파일 특성). 실행기 임시 폴더가 AppData 아래라
+        # 민감 폴더 거부 규칙에 걸리지 않도록 TEMP를 작업 폴더로 지정합니다.
+        os: [windows-latest]
         python: ['3.11', '3.12']
     defaults:
       run:
@@ -22,3 +24,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
